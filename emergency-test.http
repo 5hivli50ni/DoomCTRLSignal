@@ -1,0 +1,18 @@
+
+POST http://localhost:8080/api/emergencies
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "phoneNumber": "9999999999",
+  "affectedPersonAge": 25,
+  "affectedPersonGender": "Male",
+  "category": "MEDICAL",
+  "description": "Person needs immediate medical assistance",
+  "peopleAffected": 1,
+  "location": "IIITM Campus, Gwalior",
+  "landmark": "Main Gate",
+  "latitude": 26.2525,
+  "longitude": 78.1749,
+  "priority": "HIGH"
+}

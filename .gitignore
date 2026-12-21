@@ -31,3 +31,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Mac files
+.DS_Store
+**/.DS_Store
+
+# Java / Maven
+target/
+
+# IntelliJ
+.idea/
+*.iml
