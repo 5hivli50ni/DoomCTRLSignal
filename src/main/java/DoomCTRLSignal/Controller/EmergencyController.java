@@ -1,7 +1,9 @@
+
 package DoomCTRLSignal.Controller;
 
 import DoomCTRLSignal.Model.EmergencyRequest;
 import DoomCTRLSignal.Service.EmergencyService;
+import DoomCTRLSignal.Service.EmergencyAIService;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -13,9 +15,14 @@ import java.util.List;
 public class EmergencyController {
 
     private final EmergencyService emergencyService;
+    private final EmergencyAIService emergencyAIService;
 
-    public EmergencyController(EmergencyService emergencyService) {
+    public EmergencyController(
+            EmergencyService emergencyService,
+            EmergencyAIService emergencyAIService) {
+
         this.emergencyService = emergencyService;
+        this.emergencyAIService = emergencyAIService;
     }
 
     // Submit a new SOS request
@@ -51,5 +58,11 @@ public class EmergencyController {
             @PathVariable Long id,
             @RequestParam String status) {
         return emergencyService.updateStatus(id, status);
+    }
+
+    // AI analysis of an emergency
+    @PostMapping("/{id}/analyze")
+    public EmergencyRequest analyzeEmergency(@PathVariable Long id) {
+        return emergencyAIService.analyzeEmergency(id);
     }
 }
